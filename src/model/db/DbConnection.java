@@ -1,18 +1,21 @@
 package model.db;
 
+import util.LoadConfig;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DbConnection {
 
-    private final static String url = "jdbc:postgresql://localhost:5432/bank_db";
-    private final static String username = "postgres";
-    private final static String password = "@nuth2625&";
-
     public static Connection getInstance() {
+        LoadConfig.loadProperties();
         try {
-            return DriverManager.getConnection(url, username, password);
+            return DriverManager.getConnection(
+                    LoadConfig.properties.getProperty("DB_URL"),
+                    LoadConfig.properties.getProperty("DB_USERNAME"),
+                    LoadConfig.properties.getProperty("DB_PASSWORD")
+            );
         } catch (SQLException e) {
             throw new RuntimeException("Failed to connect to database");
         }
